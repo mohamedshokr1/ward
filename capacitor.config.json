@@ -1,0 +1,20 @@
+{
+  "appId": "com.mohamedshokr.wird",
+  "appName": "وِرد",
+  "webDir": "www",
+  "backgroundColor": "#06060C",
+  "android": {
+    "backgroundColor": "#06060C"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "backgroundColor": "#06060C",
+      "launchShowDuration": 900,
+      "launchAutoHide": true,
+      "showSpinner": false,
+      "androidScaleType": "CENTER_CROP",
+      "splashFullScreen": true,
+      "splashImmersive": false
+    }
+  }
+}
