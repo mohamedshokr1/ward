@@ -258,7 +258,7 @@ font-size:13px;opacity:0;pointer-events:none;transition:.3s;z-index:20;white-spa
   <div class="ring-wrap">
     <svg class="ring" viewBox="0 0 340 340" id="ringSvg" aria-hidden="true"></svg>
     <div class="ring-center">
-      <div class="pct"><span id="pctNum">٠</span><span class="pctsign">٪</span></div>
+      <div class="pct"><span id="pctNum">0</span><span class="pctsign">٪</span></div>
       <div class="juzline" id="juzLine">الجزء ١ من ٣٠</div>
       <div class="remline" id="remLine">فاضل ٣٠ جزء على الختمة</div>
     </div>
@@ -311,7 +311,7 @@ font-size:13px;opacity:0;pointer-events:none;transition:.3s;z-index:20;white-spa
 <section id="khatma" class="screen">
   <h2 class="screen-title">الختمة</h2>
   <p class="screen-sub" id="kSub">٣٠ جزء — كل جزء ٢٠ صفحة في المتوسط</p>
-  <div class="kbar"><span class="big" id="kPct">٠٪</span><span class="sub" id="kInfo">لسه في الأول</span></div>
+  <div class="kbar"><span class="big" id="kPct">0٪</span><span class="sub" id="kInfo">لسه في الأول</span></div>
   <div class="juzgrid" id="juzgrid"></div>
   <p class="screen-sub" style="margin-top:18px;color:var(--dim)">اضغط على أي جزء تفتحه في المصحف</p>
 </section>
@@ -438,7 +438,7 @@ function renderHome(){
   $('greet').textContent=hour<12?'صباح الخير':'مساء الخير';
   $('helloTitle').textContent='محمد، وردك '+(todayDone()?'خلص':'جاهز');
   var ST=stats(S.currentPage),page=ST.page;
-  $('pctNum').textContent=ar(ST.pct);
+  $('pctNum').textContent=String(ST.pct);
   $('juzLine').textContent='الجزء '+ar(ST.juz)+' من ٣٠';
   $('remLine').textContent=ST.pct>=100?'ختمت القرآن، تقبل الله':'فاضل '+ar(ST.leftJuz)+' جزء على الختمة';
   $('stTime').textContent=ar(S.minutes)+' دقايق';
@@ -607,7 +607,7 @@ function markDone(){
 }
 function renderKhatma(){
   var ST=stats(S.currentPage),page=ST.page,done=ST.doneJuz,jz=ST.juz;
-  $('kPct').textContent=ar(ST.pct)+'٪';
+  $('kPct').textContent=ST.pct+'٪';
   $('kSub').textContent='٣٠ جزء · '+ar(ST.avg)+' صفحة في الجزء في المتوسط · '+ar(TOTAL)+' صفحة';
   $('kInfo').textContent='خلصت '+ar(done)+' جزء · فاضل '+ar(ST.leftJuz)+' جزء · '+ar(ST.leftPages)+' صفحة';
   var h='';
