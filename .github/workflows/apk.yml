@@ -1,0 +1,55 @@
+name: Build Wird APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Prepare wrapper project
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet --disable-pip-version-check pillow
+          mkdir -p www
+          cp index.html www/index.html
+          npm init -y > /dev/null
+          npm install --no-audit --no-fund @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/splash-screen@6
+
+      - name: Add Android project and icons
+        run: |
+          set -euo pipefail
+          npx cap add android
+          python3 tools/make_icons.py android/app/src/main/res
+
+      - name: Build debug APK
+        run: |
+          set -euo pipefail
+          cd android
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../wird-1.0.apk
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          ls -lh wird-1.0.apk
+          gh release view v1.0 --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1 || gh release create v1.0 --repo "$GITHUB_REPOSITORY" --title "وِرد 1.0 — أندرويد" --notes "نسخة أندرويد من أبلكيشن وِرد: نزّل ملف APK من تحت وافتحه على التليفون."
+          gh release upload v1.0 wird-1.0.apk --repo "$GITHUB_REPOSITORY" --clobber
